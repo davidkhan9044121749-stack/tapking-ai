@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPKING AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #101a2b;
+  border-bottom: 2px solid #00e99a;
+}
+
+header h1 {
+  color: #00e99a;
+  font-size: 30px;
+  margin: 5px;
+}
+
+header p {
+  color: #aab8cc;
+  font-size: 12px;
+}
+
+.container {
+  padding: 16px;
+}
+
+.card {
+  background: #142238;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  border: 1px solid #263b56;
+}
+
+.card h2 {
+  color: #00e99a;
+}
+
+.card p {
+  color: #bdc9d8;
+}
+
+.action {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #00e99a;
+  color: #07150f;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.secondary {
+  background: #253b55;
+  color: white;
+}
+
+#floatingButton {
+  position: fixed;
+  right: 22px;
+  bottom: 25px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #00e99a;
+  color: #07150f;
+  border: 3px solid white;
+  font-weight: bold;
+  box-shadow: 0 0 20px #00e99a;
+  touch-action: none;
+}
+
+#result {
+  color: #00e99a;
+  text-align: center;
+  padding: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #718096;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TAPKING AI</h1>
+  <p>PERSONAL GAMING ASSISTANT</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Welcome Gamer!</h2>
+    <p>Your personal aim training studio.</p>
+    <button class="action" onclick="openPractice()">
+      START AIM PRACTICE
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>🎯 One Tap Practice</h2>
+    <p>Improve your drag aim and accuracy.</p>
+    <button class="action" onclick="openPractice()">
+      OPEN TRAINING
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Sensitivity Guide</h2>
+    <p>Explore sensitivity settings for your device.</p>
+    <button class="action secondary"
+      onclick="showMessage('Sensitivity Guide coming soon!')">
+      OPEN SETTINGS
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>🎮 HUD Guide</h2>
+    <p>Learn to customize your gaming controls.</p>
+    <button class="action secondary"
+      onclick="showMessage('HUD Guide coming soon!')">
+      CUSTOMIZE HUD
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>📊 Accuracy Tracker</h2>
+    <p>Track your practice progress.</p>
+    <button class="action secondary"
+      onclick="showMessage('Accuracy Tracker coming soon!')">
+      VIEW SCORE
+    </button>
+  </div>
+
+  <div id="result"></div>
+
+</div>
+
+<button id="floatingButton">
+  AIM<br>PRACTICE
+</button>
+
+<footer>
+  TAPKING AI © 2026
+</footer>
+
+<script>
+function showMessage(message) {
+  document.getElementById("result").innerText = message;
+}
+
+function openPractice() {
+  showMessage("Aim Practice Started! 🎯");
+}
+
+const btn = document.getElementById("floatingButton");
+
+let dragging = false;
+let moved = false;
+let startX, startY, oldX, oldY;
+
+btn.addEventListener("pointerdown", function(e) {
+  dragging = true;
+  moved = false;
+
+  let rect = btn.getBoundingClientRect();
+
+  startX = e.clientX;
+  startY = e.clientY;
+  oldX = rect.left;
+  oldY = rect.top;
+
+  btn.style.right = "auto";
+  btn.style.bottom = "auto";
+
+  btn.setPointerCapture(e.pointerId);
+});
+
+btn.addEventListener("pointermove", function(e) {
+  if (!dragging) return;
+
+  let dx = e.clientX - startX;
+  let dy = e.clientY - startY;
+
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+    moved = true;
+  }
+
+  let x = Math.max(0, Math.min(
+    innerWidth - btn.offsetWidth, oldX + dx
+  ));
+
+  let y = Math.max(0, Math.min(
+    innerHeight - btn.offsetHeight, oldY + dy
+  ));
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+});
+
+btn.addEventListener("pointerup", function() {
+  dragging = false;
+
+  if (!moved) {
+    openPractice();
+  }
+});
+</script>
+
+</body>
+  </html>
+  
