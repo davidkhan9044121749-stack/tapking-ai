@@ -167,12 +167,20 @@ footer {
 </footer>
 
 <script>
-function showMessage(message) {
-  document.getElementById("result").innerText = message;
+  function showMessage(message) {
+  const result = document.getElementById("result");
+  result.innerText = message;
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 function openPractice() {
   showMessage("Aim Practice Started! 🎯");
+}
+
 }
 
 const btn = document.getElementById("floatingButton");
